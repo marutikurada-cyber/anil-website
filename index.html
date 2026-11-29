@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Anil Kumar Gundreddi | Atlassian Consultant</title>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,600&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#010106;--bg2:#06060f;--card:#0a0a14;
+  --purple:#7c3aed;--cyan:#06b6d4;
+  --grad:linear-gradient(135deg,#7c3aed 0%,#06b6d4 100%);
+  --t1:#f0f0ff;--t2:#9199b8;--t3:#5a637e;
+  --border:rgba(124,58,237,.16);
+}
+html{scroll-behavior:smooth}
+body{font-family:'Poppins',sans-serif;background:var(--bg);color:var(--t1);overflow-x:hidden;min-height:100vh}
+::-webkit-scrollbar{width:3px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:var(--purple);border-radius:2px}
+
+/* ── NAV ── */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:900;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:12px 52px;
+  background:rgba(1,1,6,.92);backdrop-filter:blur(24px);
+  border-bottom:1px solid rgba(124,58,237,.08);
+}
+.nav-logo{
+  font-family:'Great Vibes',cursive;font-size:1.8rem;
+  background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  cursor:pointer;letter-spacing:.5px;white-space:nowrap;
+}
+.nav-links{display:flex;gap:2px;list-style:none;flex-wrap:wrap}
+.nav-links a{
+  text-decoration:none;color:var(--t2);font-size:.7rem;font-weight:500;
+  letter-spacing:.6px;padding:6px 12px;border-radius:20px;
+  transition:all .3s;border:1px solid transparent;text-transform:uppercase;cursor:pointer;
+  font-family:'Poppins',sans-serif;
+}
+.nav-links a:hover,.nav-links a.active{color:var(--t1);background:rgba(124,58,237,.13);border-color:rgba(124,58,237,.28)}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:4px}
+.hamburger span{display:block;width:22px;height:2px;background:var(--t2);border-radius:2px;transition:all .3s}
+
+/* ── PAGES ── */
+.page{display:none;min-height:100vh;padding-top:62px}
+.page.active{display:flex;flex-direction:column}
+
+/* ── HOME ── */
+#home{position:relative;overflow:hidden}
+#pcv{position:absolute;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:0}
+.home-content{
+  position:relative;z-index:1;
+  display:flex;flex-direction:column;
+  align-items:center;justify-content:center;text-align:center;
+  padding:72px 80px;min-height:calc(100vh - 62px);
+  max-width:820px;margin:0 auto;width:100%;
+}
+.opp-badge{
+  display:inline-flex;align-items:center;gap:8px;
+  background:rgba(16,185,129,.08);border:1px solid rgba(16,185,129,.25);
+  border-radius:8px;padding:8px 16px;font-size:.72rem;color:#34d399;
+  font-weight:500;letter-spacing:.5px;animation:fl 3s ease-in-out infinite;
+  margin-bottom:20px;width:fit-content;align-self:center;
+}
+.opp-badge::before{content:'';width:7px;height:7px;border-radius:50%;background:#34d399;animation:dp 1.5s ease infinite}
+@keyframes dp{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.4;transform:scale(.8)}}
+@keyframes fl{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.hname{
+  font-family:'Cormorant Garamond',serif;
+  font-size:4rem;font-weight:600;line-height:1.08;letter-spacing:-1px;margin-bottom:14px;
+}
+.hname .hi{
+  background:linear-gradient(90deg,#8892b8,#c4b5fd);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  font-weight:300;font-size:2.4rem;display:block;font-style:italic;
+  letter-spacing:.5px;
+}
+.hname .nw{display:block}
+.hname .typed{
+  background:linear-gradient(135deg,#c4b5fd 0%,#7c3aed 30%,#06b6d4 70%,#a5f3fc 100%);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  font-size:5rem;font-weight:700;letter-spacing:-2px;line-height:1;
+  filter:drop-shadow(0 0 32px rgba(124,58,237,.35));
+}
+.cur{display:inline-block;width:3px;height:.82em;background:var(--cyan);margin-left:3px;animation:bl 1s ease infinite;vertical-align:middle}
+@keyframes bl{0%,100%{opacity:1}50%{opacity:0}}
+.hpos{
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.1rem;
+  background:linear-gradient(90deg,#67e8f9,#a78bfa);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  font-weight:500;letter-spacing:.5px;margin-bottom:16px;font-style:italic;
+}
+.hdesc{font-size:.88rem;color:#a8b4d0;line-height:1.9;max-width:560px;margin-bottom:0}
+
+
+/* ── SECTION HEADER ── */
+.sh{text-align:center;padding:52px 80px 36px}
+.stg{display:inline-block;font-size:.65rem;text-transform:uppercase;letter-spacing:2px;background:linear-gradient(90deg,#c4b5fd,#67e8f9);-webkit-background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:10px;font-family:'Poppins',sans-serif}
+.sti{
+  font-family:'Cormorant Garamond',serif;
+  font-size:2.8rem;font-weight:700;letter-spacing:-1px;margin-bottom:10px;
+  background:linear-gradient(135deg,#e8e8ff 0%,#c4b5fd 50%,#67e8f9 100%);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  filter:drop-shadow(0 0 20px rgba(124,58,237,.2));
+}
+.ssu{font-size:.86rem;color:#9aa2c0;max-width:500px;margin:0 auto;line-height:1.75}
+.sli{width:52px;height:1px;background:var(--grad);margin:18px auto 0;border-radius:1px}
+
+/* ── PROJECTS ── */
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px;padding:0 80px 76px}
+.prc{
+  background:var(--card);border:1px solid rgba(124,58,237,.12);
+  border-radius:16px;padding:26px;cursor:pointer;
+  transition:all .35s;position:relative;overflow:hidden;
+  opacity:0;transform:translateY(16px);
+}
+.prc.vis{opacity:1;transform:translateY(0);transition:opacity .5s ease,transform .5s ease,border-color .3s,box-shadow .3s}
+.prc::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:var(--grad);transform:scaleX(0);transition:transform .3s}
+.prc:hover{border-color:rgba(124,58,237,.35);transform:translateY(-4px);box-shadow:0 16px 40px rgba(0,0,0,.4)}
+.prc:hover::before{transform:scaleX(1)}
+.pic{width:40px;height:40px;border-radius:9px;background:rgba(124,58,237,.12);display:flex;align-items:center;justify-content:center;margin-bottom:13px;font-size:1.2rem}
+.pnm{font-family:'Cormorant Garamond',serif;font-size:1.15rem;font-weight:600;margin-bottom:5px;background:linear-gradient(90deg,#eeeeff,#c4b5fd);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.pco{font-size:.66rem;color:var(--cyan);text-transform:uppercase;letter-spacing:.5px;margin-bottom:9px;font-family:'Poppins',sans-serif}
+.pts{display:flex;flex-wrap:wrap;gap:5px}
+.pt{font-size:.6rem;padding:3px 8px;border-radius:20px;background:rgba(6,182,212,.06);border:1px solid rgba(6,182,212,.16);color:#67e8f9;font-family:'Poppins',sans-serif}
+.par{position:absolute;top:24px;right:24px;font-size:.9rem;color:var(--t3);transition:all .3s}
+.prc:hover .par{color:var(--cyan);transform:translate(2px,-2px)}
+
+/* ── MODAL ── */
+.mo{display:none;position:fixed;inset:0;background:rgba(0,0,0,.88);backdrop-filter:blur(14px);z-index:2000;align-items:center;justify-content:center;padding:20px}
+.mo.open{display:flex}
+.md{background:var(--card);border:1px solid rgba(124,58,237,.28);border-radius:20px;padding:38px;max-width:530px;width:100%;position:relative;animation:mi .3s ease}
+@keyframes mi{from{opacity:0;transform:scale(.95) translateY(10px)}to{opacity:1;transform:scale(1) translateY(0)}}
+.mc{position:absolute;top:17px;right:17px;width:29px;height:29px;border-radius:50%;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);color:var(--t2);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:.85rem;transition:all .2s}
+.mc:hover{background:rgba(239,68,68,.1);border-color:rgba(239,68,68,.3);color:#f87171}
+.micon{font-size:1.8rem;margin-bottom:13px}
+.mtitle{font-family:'Cormorant Garamond',serif;font-size:1.5rem;font-weight:700;margin-bottom:5px;color:var(--t1)}
+.mco{font-size:.68rem;color:var(--cyan);text-transform:uppercase;letter-spacing:1px;margin-bottom:16px;font-family:'Poppins',sans-serif}
+.mdesc{font-size:.83rem;color:#9aa2c0;line-height:1.82;margin-bottom:20px}
+.mtags{display:flex;flex-wrap:wrap;gap:6px}
+.mtag{font-size:.64rem;padding:4px 12px;border-radius:20px;background:rgba(124,58,237,.09);border:1px solid rgba(124,58,237,.22);color:#c4b5fd;font-family:'Poppins',sans-serif}
+
+/* ── EXPERIENCE ── */
+.ew{padding:0 80px 76px;max-width:860px;margin:0 auto;width:100%}
+.tl{position:relative;padding-left:42px}
+.tl::before{content:'';position:absolute;left:13px;top:8px;bottom:8px;width:1px;background:linear-gradient(to bottom,var(--purple),var(--cyan),transparent)}
+.ti{position:relative;margin-bottom:11px}
+.td{position:absolute;left:-36px;top:25px;width:11px;height:11px;border-radius:50%;background:var(--grad);border:2px solid var(--bg);box-shadow:0 0 0 3px rgba(124,58,237,.2)}
+.th{background:var(--card);border:1px solid rgba(124,58,237,.12);border-radius:14px;padding:22px 26px;cursor:pointer;display:flex;align-items:center;justify-content:space-between;transition:all .3s}
+.th:hover{border-color:rgba(124,58,237,.36);background:rgba(124,58,237,.03)}
+.th.open{border-radius:14px 14px 0 0;border-bottom-color:transparent;border-color:rgba(124,58,237,.36)}
+.trole{font-family:'Cormorant Garamond',serif;font-size:1.1rem;font-weight:600;margin-bottom:4px;background:linear-gradient(90deg,#eeeeff,#c4b5fd);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.tco{font-size:.7rem;color:var(--cyan);text-transform:uppercase;letter-spacing:.5px;font-family:'Poppins',sans-serif}
+.tper{font-size:.66rem;background:linear-gradient(90deg,#67e8f9,#a78bfa);-webkit-background-clip:text;-webkit-text-fill-color:transparent;margin-top:3px;font-family:'Poppins',sans-serif}
+.tchev{font-size:.82rem;color:var(--t3);transition:transform .3s;flex-shrink:0;margin-left:14px}
+.th.open .tchev{transform:rotate(180deg);color:var(--cyan)}
+.tb{display:none;background:rgba(124,58,237,.015);border:1px solid rgba(124,58,237,.36);border-top:none;border-radius:0 0 14px 14px;padding:22px 26px;animation:sd .3s ease}
+.tb.show{display:block}
+@keyframes sd{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:translateY(0)}}
+.tb ul{list-style:none;display:flex;flex-direction:column;gap:9px}
+.tb ul li{font-size:.82rem;color:#9aa2c0;line-height:1.78;padding-left:16px;position:relative}
+.tb ul li::before{content:'▹';position:absolute;left:0;color:var(--cyan);font-size:.7rem}
+
+/* ── TECHNICAL SKILLS PAGE ── */
+.skills-page-wrap{padding:0 80px 76px;max-width:960px;margin:0 auto;width:100%}
+.sk-category{margin-bottom:36px}
+.sk-cat-heading{
+  font-family:'Cormorant Garamond',serif;
+  font-size:2rem;font-weight:600;letter-spacing:-.5px;
+  background:linear-gradient(135deg,#e8e8ff,#c4b5fd 60%,#67e8f9);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  margin-bottom:16px;padding-bottom:10px;
+  border-bottom:1px solid rgba(124,58,237,.14);
+  display:flex;align-items:center;gap:14px;
+}
+.sk-cat-heading::before{
+  content:'';display:inline-block;width:4px;height:1.6rem;
+  background:var(--grad);border-radius:2px;flex-shrink:0;
+}
+.sk-chips{display:flex;flex-wrap:wrap;gap:9px}
+.sk-chip{
+  font-size:.78rem;padding:7px 18px;border-radius:24px;
+  background:rgba(124,58,237,.07);border:1px solid rgba(124,58,237,.18);
+  color:#c4b5fd;font-family:'Poppins',sans-serif;
+  transition:all .3s;cursor:default;
+}
+.sk-chip:hover{background:rgba(124,58,237,.18);border-color:rgba(124,58,237,.4);color:var(--t1);transform:translateY(-2px)}
+
+/* ── EDUCATION ── */
+.edw{padding:0 80px 76px;max-width:760px;margin:0 auto;width:100%;display:flex;flex-direction:column;gap:18px}
+.ec{background:var(--card);border:1px solid rgba(124,58,237,.12);border-radius:16px;padding:28px 32px;display:flex;align-items:center;gap:22px;transition:all .3s}
+.ec:hover{border-color:rgba(124,58,237,.36);transform:translateX(4px)}
+.ei{width:52px;height:52px;border-radius:12px;background:var(--grad);display:flex;align-items:center;justify-content:center;font-size:1.4rem;flex-shrink:0}
+.ed{font-family:'Cormorant Garamond',serif;font-size:1.15rem;font-weight:600;margin-bottom:4px;background:linear-gradient(90deg,#eeeeff,#c4b5fd);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.eu{font-size:.76rem;color:var(--cyan);margin-bottom:3px;font-family:'Poppins',sans-serif}
+.ey{font-size:.66rem;color:var(--t3);text-transform:uppercase;letter-spacing:1px;font-family:'Poppins',sans-serif}
+.eb{margin-left:auto;padding:5px 15px;background:rgba(16,185,129,.08);border:1px solid rgba(16,185,129,.25);border-radius:20px;font-size:.66rem;color:#34d399;white-space:nowrap;flex-shrink:0;font-family:'Poppins',sans-serif}
+
+/* ── RESUME ── */
+.rw{padding:0 80px 76px;display:flex;flex-direction:column;align-items:center;gap:32px}
+.resume-dl-card{
+  width:100%;max-width:560px;
+  background:var(--card);border:1px solid rgba(124,58,237,.18);
+  border-radius:20px;padding:48px 40px;
+  display:flex;flex-direction:column;align-items:center;gap:20px;text-align:center;
+}
+.resume-dl-icon{font-size:3.5rem;margin-bottom:4px}
+.resume-dl-title{font-family:'Cormorant Garamond',serif;font-size:1.8rem;font-weight:600;color:var(--t1)}
+.resume-dl-sub{font-size:.84rem;color:#9aa2c0;line-height:1.7;max-width:320px}
+
+/* ── CONTACT ── */
+.cw{padding:0 80px 76px;display:grid;grid-template-columns:1fr 1fr;gap:32px;max-width:960px;margin:0 auto;width:100%}
+.cp{background:var(--card);border:1px solid rgba(124,58,237,.12);border-radius:20px;padding:32px}
+.cpt{font-family:'Cormorant Garamond',serif;font-size:1.3rem;font-weight:600;color:var(--t1);margin-bottom:22px;letter-spacing:-.3px}
+.fg{margin-bottom:16px}
+.fl{display:block;font-size:.64rem;text-transform:uppercase;letter-spacing:1px;color:var(--t3);margin-bottom:6px;font-family:'Poppins',sans-serif}
+.fi{width:100%;background:rgba(255,255,255,.02);border:1px solid rgba(124,58,237,.16);border-radius:10px;padding:11px 14px;color:var(--t1);font-size:.84rem;font-family:'Poppins',sans-serif;transition:all .3s;outline:none}
+.fi:focus{border-color:rgba(124,58,237,.5);background:rgba(124,58,237,.04);box-shadow:0 0 0 3px rgba(124,58,237,.08)}
+.fi::placeholder{color:var(--t3);font-size:.76rem}
+textarea.fi{resize:vertical;min-height:130px}
+.sbtn{width:100%;padding:13px;background:var(--grad);border:none;border-radius:10px;color:#fff;font-size:.82rem;font-weight:600;cursor:pointer;font-family:'Poppins',sans-serif;letter-spacing:.8px;text-transform:uppercase;transition:all .3s;margin-top:6px}
+.sbtn:hover{transform:translateY(-2px);box-shadow:0 8px 28px rgba(124,58,237,.35)}
+.sbtn:disabled{opacity:.5;cursor:not-allowed;transform:none}
+.cii{display:flex;align-items:center;gap:11px;padding:12px 0;border-bottom:1px solid rgba(255,255,255,.03)}
+.cii:last-child{border-bottom:none}
+.cic{width:33px;height:33px;border-radius:9px;background:rgba(124,58,237,.09);display:flex;align-items:center;justify-content:center;font-size:.9rem;flex-shrink:0}
+.cil{font-size:.6rem;text-transform:uppercase;letter-spacing:1px;color:var(--t3);margin-bottom:2px;font-family:'Poppins',sans-serif}
+.civ{font-size:.8rem;background:linear-gradient(90deg,#a5f3fc,#e8e8ff);-webkit-background-clip:text;-webkit-text-fill-color:transparent;font-family:'Poppins',sans-serif}
+
+/* ── TOAST ── */
+.toast{position:fixed;bottom:26px;right:26px;padding:13px 20px;border-radius:12px;font-size:.8rem;font-weight:500;z-index:9999;transform:translateY(80px);opacity:0;transition:all .4s ease;font-family:'Poppins',sans-serif}
+.toast.success{background:rgba(16,185,129,.12);border:1px solid rgba(16,185,129,.35);color:#34d399}
+.toast.error{background:rgba(239,68,68,.12);border:1px solid rgba(239,68,68,.35);color:#f87171}
+.toast.show{transform:translateY(0);opacity:1}
+
+footer{text-align:center;padding:16px;font-size:.66rem;color:var(--t3);border-top:1px solid rgba(255,255,255,.025);font-family:'Poppins',sans-serif}
+
+/* ── RESPONSIVE ── */
+@media(max-width:900px){
+  nav{padding:12px 18px}
+  .nav-logo{font-size:1.4rem}
+  .nav-links{display:none;position:absolute;top:62px;left:0;right:0;background:rgba(1,1,6,.97);flex-direction:column;padding:14px 18px;gap:3px;border-bottom:1px solid var(--border)}
+  .nav-links.open{display:flex}
+  .hamburger{display:flex}
+  .home-content{padding:40px 22px}
+  .hname{font-size:3rem}
+  .hname .typed{font-size:3.6rem}
+  .sh{padding:34px 22px 26px}
+  .sti{font-size:2rem}
+  .pgrid,.ew,.skills-page-wrap,.edw,.rw,.cw{padding-left:22px;padding-right:22px}
+  .cw{grid-template-columns:1fr;padding-bottom:52px}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo" onclick="go('home')">Welcome to my Portfolio</div>
+  <ul class="nav-links" id="nav-links">
+    <li><a onclick="go('home')" id="nav-home" class="active">Home</a></li>
+    <li><a onclick="go('projects')" id="nav-projects">Projects</a></li>
+    <li><a onclick="go('experience')" id="nav-experience">Experience</a></li>
+    <li><a onclick="go('skills')" id="nav-skills">Tech Skills</a></li>
+    <li><a onclick="go('education')" id="nav-education">Education</a></li>
+    <li><a onclick="go('resume')" id="nav-resume">Resume</a></li>
+    <li><a onclick="go('contact')" id="nav-contact">Get in Touch</a></li>
+  </ul>
+  <div class="hamburger" id="hbg" onclick="toggleMenu()"><span></span><span></span><span></span></div>
+</nav>
+
+<!-- ══ HOME ══ -->
+<section id="home" class="page active">
+  <canvas id="pcv"></canvas>
+  <div class="home-content">
+    <div class="opp-badge">Open Opportunities</div>
+    <div class="hname">
+      <span class="hi">Hello, I'm</span>
+      <span class="nw"><span class="typed" id="typed"></span><span class="cur"></span></span>
+    </div>
+    <p class="hpos">Senior Jira &amp; JSM Consultant · Atlassian Platform Governance &amp; ITSM</p>
+    <p class="hdesc">Specializing in software development and building innovative digital solutions. Transforming enterprise workflows with 10+ years of Atlassian expertise.</p>
+  </div>
+</section>
+
+<!-- ══ PROJECTS ══ -->
+<section id="projects" class="page">
+  <div class="sh"><div class="stg">Portfolio</div><h2 class="sti">Featured Projects</h2><p class="ssu">Enterprise-scale Atlassian implementations and DevOps solutions delivered across global organizations.</p><div class="sli"></div></div>
+  <div class="pgrid" id="pgrid"></div>
+</section>
+
+<!-- ══ EXPERIENCE ══ -->
+<section id="experience" class="page">
+  <div class="sh"><div class="stg">Career</div><h2 class="sti">Professional Experience</h2><p class="ssu">A decade of enterprise Atlassian administration, ITSM delivery, and DevOps pipeline engineering.</p><div class="sli"></div></div>
+  <div class="ew"><div class="tl" id="tl"></div></div>
+</section>
+
+<!-- ══ TECHNICAL SKILLS ══ -->
+<section id="skills" class="page">
+  <div class="sh"><div class="stg">Expertise</div><h2 class="sti">Technical Skills</h2><p class="ssu">Deep technical expertise across Atlassian platforms, DevOps toolchains, enterprise integrations, and cloud infrastructure.</p><div class="sli"></div></div>
+  <div class="skills-page-wrap" id="skills-page-wrap"></div>
+</section>
+
+<!-- ══ EDUCATION ══ -->
+<section id="education" class="page">
+  <div class="sh"><div class="stg">Academic</div><h2 class="sti">Education</h2><p class="ssu">Academic foundation that underpins 10+ years of enterprise technology leadership.</p><div class="sli"></div></div>
+  <div class="edw">
+    <div class="ec">
+      <div class="ei">🎓</div>
+      <div>
+        <div class="ed">Bachelor of Technology (B.Tech)</div>
+        <div class="eu">Jawaharlal Nehru Technological University Kakinada (JNTUK)</div>
+        <div class="ey">Graduated · 2011</div>
+      </div>
+      <div class="eb">B.Tech</div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ RESUME ══ -->
+<section id="resume" class="page">
+  <div class="sh"><div class="stg">Document</div><h2 class="sti">Resume</h2><p class="ssu">Download Anil's complete professional resume.</p><div class="sli"></div></div>
+  <div class="rw">
+    <div class="resume-dl-card">
+      <div class="resume-dl-icon">📄</div>
+      <div class="resume-dl-title">Anil Kumar Gundreddi</div>
+      <div class="resume-dl-sub">Senior Jira &amp; JSM Consultant · Atlassian Platform Governance &amp; ITSM · 10+ Years Experience</div>
+      <a href="resume.pdf" download="Anil_Kumar_Gundreddi_Resume.pdf" style="text-decoration:none;width:100%;max-width:280px">
+        <button style="width:100%;padding:14px;background:var(--grad);border:none;border-radius:10px;color:#fff;font-size:.85rem;font-weight:600;cursor:pointer;font-family:'Poppins',sans-serif;letter-spacing:.8px;text-transform:uppercase;transition:all .3s" onmouseover="this.style.transform='translateY(-2px)';this.style.boxShadow='0 8px 28px rgba(124,58,237,.4)'" onmouseout="this.style.transform='';this.style.boxShadow=''">⬇&nbsp;&nbsp;Download Resume</button>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ══ CONTACT ══ -->
+<section id="contact" class="page">
+  <div class="sh"><div class="stg">Contact</div><h2 class="sti">Get In Touch</h2><p class="ssu">Have a project in mind or want to discuss opportunities? Let's connect.</p><div class="sli"></div></div>
+  <div class="cw">
+    <div class="cp">
+      <div class="cpt">Your Information</div>
+      <div class="fg"><label class="fl">Name</label><input type="text" id="cn" class="fi" placeholder="Your full name"></div>
+      <div class="fg"><label class="fl">Mobile</label><input type="tel" id="cm" class="fi" placeholder="Your mobile number"></div>
+      <div class="fg"><label class="fl">Email</label><input type="email" id="ce" class="fi" placeholder="your@email.com"></div>
+      <div class="fg"><label class="fl">Location</label><input type="text" id="cl" class="fi" placeholder="City, Country"></div>
+      <div style="margin-top:24px;padding-top:20px;border-top:1px solid rgba(255,255,255,.04)">
+        <div class="cii"><div class="cic">✉️</div><div><div class="cil">Email</div><div class="civ">aniljira204@gmail.com</div></div></div>
+        <div class="cii"><div class="cic">📱</div><div><div class="cil">WhatsApp</div><div class="civ">+91-9014647666</div></div></div>
+        <div class="cii"><div class="cic">📍</div><div><div class="cil">Location</div><div class="civ">India</div></div></div>
+      </div>
+    </div>
+    <div class="cp">
+      <div class="cpt">Your Message</div>
+      <div class="fg"><label class="fl">Subject</label><input type="text" id="cs" class="fi" placeholder="What is this about?"></div>
+      <div class="fg"><label class="fl">Message</label><textarea id="cme" class="fi" placeholder="Write your message here..."></textarea></div>
+      <button class="sbtn" id="sbtn" onclick="sendMsg()">Send Message →</button>
+    </div>
+  </div>
+</section>
+
+<footer><p>© 2024 Anil Kumar Gundreddi · Senior Atlassian Consultant</p></footer>
+
+<!-- Modal -->
+<div class="mo" id="mo" onclick="closeM(event)">
+  <div class="md">
+    <button class="mc" onclick="closeM()">✕</button>
+    <div class="micon" id="mi"></div>
+    <div class="mtitle" id="mt"></div>
+    <div class="mco" id="mc2"></div>
+    <div class="mdesc" id="md2"></div>
+    <div class="mtags" id="mta"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const PROJECTS=[
+  {icon:'☁️',name:'Enterprise Cloud Migration',co:'Coforge · AMEXGBT',desc:'Led end-to-end migration of enterprise Jira, JSM, and Confluence instances from on-premise servers to Atlassian Cloud. Managed cross-environment consolidations, data integrity checks, user provisioning, and post-migration governance ensuring zero downtime and full business continuity.',tags:['Atlassian Cloud','Jira','JSM','Confluence','Data Migration']},
+  {icon:'🛠️',name:'JSM Service Desk Platform',co:'Coforge · AMEXGBT',desc:'Designed and configured comprehensive JSM service desks including customer portals, request types, priority-based queue management, SLA metrics, and automated routing rules. Streamlined ticket resolution workflows to consistently meet and exceed SLA targets.',tags:['JSM','SLA Management','Customer Portal','Automation','ITSM']},
+  {icon:'📊',name:'Executive KPI Dashboard System',co:'Coforge · AMEXGBT',desc:'Built executive-level dashboards featuring JQL-based timesheet tracking reports and automated email subscriptions for daily, weekly, and monthly KPI/SLA status reporting. Enabled data-driven decision making for senior stakeholders.',tags:['Jira Dashboards','JQL','KPI Reporting','Automation','Stakeholder Reporting']},
+  {icon:'📚',name:'Confluence Knowledge Management',co:'Coforge · AMEXGBT',desc:'Standardized enterprise knowledge management by creating reusable page templates, configuring granular space permissions, and integrating Jira issue tracking with Confluence documentation across multiple departments.',tags:['Confluence','Knowledge Management','Templates','Permissions','Integration']},
+  {icon:'🔗',name:'Integration & Plugin Ecosystem',co:'Coforge · AMEXGBT',desc:'Developed custom integration scripts and configured add-ons/plugins to connect Jira with external engineering tools. Implemented Crowd directory syncs, SSO/SSL configurations, and CSV bulk migrations to streamline platform connectivity.',tags:['Groovy Scripting','Webhooks','SSO/SSL','Crowd','CSV Import']},
+  {icon:'🚀',name:'CI/CD Pipeline Infrastructure',co:'Al Hajdyah · KSA',desc:'Built and maintained Continuous Delivery pipelines using Docker, Jenkins, and GitHub across Dev, Testing, and Production environments. Created shell deployment scripts enabling reliable, repeatable releases and faster time-to-market.',tags:['Jenkins','Docker','GitHub','Shell Scripting','CI/CD','Bamboo']},
+  {icon:'🔐',name:'Active Directory & SSO Integration',co:'Al Hajdyah · KSA',desc:'Integrated Active Directory with Jira and Confluence for centralized user provisioning, group synchronization, and role-based access control. Implemented SSO and LDAP configurations for secure, seamless authentication.',tags:['Active Directory','LDAP','SSO','User Provisioning','Security']},
+  {icon:'📋',name:'Agile Governance Framework',co:'Al Hajdyah · KSA',desc:'Designed and deployed standardized Agile project templates and Scrum/Kanban board configurations to accelerate team onboarding and enforce consistent governance across globally distributed teams.',tags:['Agile','Scrum','Kanban','Project Templates','Governance']},
+  {icon:'⚙️',name:'Enterprise ITSM Platform',co:'RGF · KSA',desc:'Administered enterprise Jira, JSM, Confluence, and Bitbucket instances, delivering custom workflows, fields, screens, and permission schemes aligned with departmental processes across 5+ years.',tags:['Jira','JSM','Bitbucket','Custom Workflows','Permission Schemes']},
+  {icon:'🗄️',name:'Repository & Version Control',co:'RGF · KSA',desc:'Maintained SVN and Bitbucket repositories, user access controls, and environment backup routines while executing Jira upgrades and integrity validations. Managed complete lifecycle from code hosting to deployment.',tags:['SVN','Bitbucket','Version Control','Backup Management','Jira Upgrades']}
+];
+const EXPS=[
+  {role:'Technical Lead — Senior Atlassian Tools Administrator',co:'Coforge · Client: AMEXGBT',period:'January 2023 – Present',pts:['Led end-to-end administration and governance of enterprise Jira, JSM, and Confluence instances, supporting migration of in-house servers to Atlassian Cloud and cross-environment consolidations.','Designed and configured JSM service desks, customer portals, request types, queues, SLA metrics, and automated routing rules to streamline ticket resolution and meet service targets.','Engineered complex Jira workflows incorporating custom conditions, validators, post-functions, screen schemes, field configurations, and permission schemes tailored to business units.','Built executive dashboards, JQL-based timesheet tracking reports, and automated email subscriptions for daily, weekly, and monthly KPI/SLA status reporting.','Standardized Confluence knowledge management by creating reusable page templates, configuring space permissions, and integrating Jira issue tracking with Confluence documentation.','Developed integration scripts and configured add-ons/plugins to connect Jira with external tools, alongside Crowd directory syncs, SSO/SSL, and CSV bulk migrations.','Executed production upgrades, database dumps, scheduled re-indexing, disk usage monitoring, and DC/DR maintenance to ensure high availability.']},
+  {role:'Project Engineer — Atlassian & DevOps Administrator',co:'Al Hajdyah Trading & Contracting Co. Ltd. · KSA',period:'January 2021 – August 2022',pts:['Managed the Global Atlassian Administration team, partnering with engineering managers and stakeholders to standardize development and ITSM support workflows.','Configured JSM workflows, request queues, issue-type screens, and project-level permission/notification schemes to support Incident and Service Request delivery.','Created standardized project templates and Agile (Scrum/Kanban) boards to accelerate team onboarding and enforce consistent governance across new projects.','Integrated Active Directory (AD) with Jira and Confluence for centralized user provisioning, group synchronization, and role-based access control.','Performed routine platform health checks including Jira re-indexing, Integrity Checker runs, add-on lifecycle management, and DEV/PROD environment backups.','Built and maintained Continuous Delivery (CD) pipelines using Docker, Jenkins, GitHub, and shell deployment scripts across Dev, Testing, and Production environments.']},
+  {role:'Project Engineer — Jira & Confluence Administrator',co:'RGF · KSA',period:'September 2015 – December 2020',pts:['Administered enterprise Jira, JSM, Confluence, and Bitbucket instances, delivering custom workflows, custom fields, screens, and permission schemes aligned with departmental processes.','Established dedicated Jira support projects and Agile boards to track operational issues, enhancements, and internal service requests.','Managed user directories, security groups, project roles, and Confluence space permissions to ensure strict data access governance.','Maintained SVN and Bitbucket repositories, user access controls, and environment backup routines while executing Jira upgrades and integrity validations.']}
+];
+const SKILLS=[
+  {t:'Atlassian Suite',i:['Jira Software','Jira Service Management (JSM)','Confluence','Bitbucket','Trello','Atlassian Cloud','Data Center']},
+  {t:'ITSM & Governance',i:['Incident Management','Change Management','Problem Management','SLA Frameworks','Service Request Management','Environment Merges','Project Templates','User/Group/Role Governance']},
+  {t:'Integrations & Scripting',i:['Groovy Scripting','Shell Scripting','Webhooks','Custom Integration Scripts','Crowd','Active Directory / LDAP','SSO & SSL','CSV Bulk Imports']},
+  {t:'DevOps & SCM',i:['Git','GitHub','SVN','Jenkins','Bamboo','Docker','Ant','Maven','Chef']},
+  {t:'Databases',i:['Oracle','MySQL','PostgreSQL']},
+  {t:'Servers & Cloud',i:['Apache Tomcat','Oracle WebLogic','AWS','Linux','Windows Server']}
+];
+const WA='919014647666';
+const EJS_SVC='YOUR_SERVICE_ID',EJS_TPL='YOUR_TEMPLATE_ID',EJS_KEY='YOUR_PUBLIC_KEY';
+
+function go(id){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.nav-links a').forEach(a=>a.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  document.getElementById('nav-'+id).classList.add('active');
+  window.scrollTo(0,0);closeMenu();
+  if(id==='projects')renderP();
+  if(id==='experience')renderE();
+  if(id==='skills')renderSkills();
+}
+function toggleMenu(){document.getElementById('nav-links').classList.toggle('open')}
+function closeMenu(){document.getElementById('nav-links').classList.remove('open')}
+
+function initP(){
+  const cv=document.getElementById('pcv');if(!cv)return;
+  const ctx=cv.getContext('2d');
+  cv.width=window.innerWidth;cv.height=window.innerHeight;
+  const pts=Array.from({length:70},()=>({x:Math.random()*cv.width,y:Math.random()*cv.height,r:Math.random()*1.4+.3,vx:(Math.random()-.5)*.28,vy:(Math.random()-.5)*.28,op:Math.random()*.4+.08}));
+  function draw(){
+    ctx.clearRect(0,0,cv.width,cv.height);
+    pts.forEach(p=>{p.x+=p.vx;p.y+=p.vy;if(p.x<0)p.x=cv.width;if(p.x>cv.width)p.x=0;if(p.y<0)p.y=cv.height;if(p.y>cv.height)p.y=0;ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fillStyle=`rgba(124,58,237,${p.op})`;ctx.fill()});
+    for(let i=0;i<pts.length;i++)for(let j=i+1;j<pts.length;j++){const dx=pts[i].x-pts[j].x,dy=pts[i].y-pts[j].y,d=Math.sqrt(dx*dx+dy*dy);if(d<110){ctx.beginPath();ctx.moveTo(pts[i].x,pts[i].y);ctx.lineTo(pts[j].x,pts[j].y);ctx.strokeStyle=`rgba(124,58,237,${.06*(1-d/110)})`;ctx.lineWidth=.5;ctx.stroke();}}
+    requestAnimationFrame(draw);
+  }
+  draw();
+  window.addEventListener('resize',()=>{cv.width=window.innerWidth;cv.height=window.innerHeight});
+}
+function typeW(el,txt,s=90){let i=0;el.textContent='';const t=()=>{if(i<txt.length){el.textContent+=txt[i++];setTimeout(t,s);}};t();}
+
+function renderP(){
+  const g=document.getElementById('pgrid');if(g.children.length)return;
+  g.innerHTML=PROJECTS.map((p,i)=>`<div class="prc" onclick="openM(${i})" style="transition-delay:${i*.055}s"><div class="pic">${p.icon}</div><div class="pnm">${p.name}</div><div class="pco">${p.co}</div><div class="pts">${p.tags.slice(0,3).map(t=>`<span class="pt">${t}</span>`).join('')}</div><div class="par">↗</div></div>`).join('');
+  requestAnimationFrame(()=>document.querySelectorAll('.prc').forEach(c=>c.classList.add('vis')));
+}
+function openM(i){
+  const p=PROJECTS[i];
+  document.getElementById('mi').textContent=p.icon;
+  document.getElementById('mt').textContent=p.name;
+  document.getElementById('mc2').textContent=p.co;
+  document.getElementById('md2').textContent=p.desc;
+  document.getElementById('mta').innerHTML=p.tags.map(t=>`<span class="mtag">${t}</span>`).join('');
+  document.getElementById('mo').classList.add('open');
+  document.body.style.overflow='hidden';
+}
+function closeM(e){
+  if(!e||e.target===document.getElementById('mo')||e.currentTarget.classList.contains('mc')){
+    document.getElementById('mo').classList.remove('open');document.body.style.overflow='';
+  }
+}
+function renderE(){
+  const tl=document.getElementById('tl');if(tl.children.length)return;
+  tl.innerHTML=EXPS.map(e=>`<div class="ti"><div class="td"></div><div class="th" onclick="toggleT(this)"><div><div class="trole">${e.role}</div><div class="tco">${e.co}</div><div class="tper">${e.period}</div></div><span class="tchev">▾</span></div><div class="tb"><ul>${e.pts.map(p=>`<li>${p}</li>`).join('')}</ul></div></div>`).join('');
+}
+function toggleT(h){
+  const b=h.nextElementSibling,o=b.classList.contains('show');
+  document.querySelectorAll('.tb').forEach(x=>x.classList.remove('show'));
+  document.querySelectorAll('.th').forEach(x=>x.classList.remove('open'));
+  if(!o){b.classList.add('show');h.classList.add('open');}
+}
+function renderSkills(){
+  const w=document.getElementById('skills-page-wrap');if(w.children.length)return;
+  w.innerHTML=SKILLS.map(c=>`<div class="sk-category"><div class="sk-cat-heading">${c.t}</div><div class="sk-chips">${c.i.map(s=>`<span class="sk-chip">${s}</span>`).join('')}</div></div>`).join('');
+}
+function sendMsg(){
+  const n=document.getElementById('cn').value.trim(),mo2=document.getElementById('cm').value.trim(),
+        e=document.getElementById('ce').value.trim(),lo=document.getElementById('cl').value.trim(),
+        s=document.getElementById('cs').value.trim(),msg=document.getElementById('cme').value.trim();
+  if(!n||!e||!s||!msg){toast('Please fill Name, Email, Subject and Message.','error');return;}
+  const btn=document.getElementById('sbtn');btn.disabled=true;btn.textContent='Sending...';
+  const wa=`*New Contact from Portfolio*\n\n*Name:* ${n}\n*Mobile:* ${mo2||'—'}\n*Email:* ${e}\n*Location:* ${lo||'—'}\n\n*Subject:* ${s}\n*Message:* ${msg}`;
+  window.open(`https://wa.me/${WA}?text=${encodeURIComponent(wa)}`,'_blank');
+  if(EJS_KEY!=='YOUR_PUBLIC_KEY'){
+    emailjs.init(EJS_KEY);
+    emailjs.send(EJS_SVC,EJS_TPL,{from_name:n,from_email:e,mobile:mo2,location:lo,subject:s,message:msg,to_email:'aniljira204@gmail.com'})
+      .then(()=>toast('Message sent! ✓','success')).catch(()=>toast('Sent via WhatsApp! ✓','success'));
+  }else{toast('Sent via WhatsApp! ✓','success');}
+  ['cn','cm','ce','cl','cs','cme'].forEach(id=>document.getElementById(id).value='');
+  btn.disabled=false;btn.textContent='Send Message →';
+}
+function toast(msg,type){
+  const t=document.getElementById('toast');t.textContent=msg;t.className=`toast ${type} show`;
+  setTimeout(()=>t.classList.remove('show'),3600);
+}
+const PAGE_ORDER=['home','projects','experience','skills','education','resume','contact'];
+document.addEventListener('keydown',e=>{
+  if(e.target.tagName==='INPUT'||e.target.tagName==='TEXTAREA')return;
+  const cur=PAGE_ORDER.findIndex(id=>document.getElementById(id).classList.contains('active'));
+  if(e.key==='ArrowRight'&&cur<PAGE_ORDER.length-1)go(PAGE_ORDER[cur+1]);
+  if(e.key==='ArrowLeft'&&cur>0)go(PAGE_ORDER[cur-1]);
+});
+document.addEventListener('DOMContentLoaded',()=>{
+  initP();
+  setTimeout(()=>typeW(document.getElementById('typed'),'Anil Kumar',95),600);
+});
+</script>
+</body>
+</html>
